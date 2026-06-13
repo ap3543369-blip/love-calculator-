@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love Calculator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+      }
+
+      .parent {
+        width: 350px;
+        padding: 25px;
+        background-color: white;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0px 0px 10px gray;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        color: crimson;
+      }
+
+      label {
+        display: block;
+        text-align: left;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      input {
+        width: 100%;
+        height: 40px;
+        padding-left: 10px;
+        border: 1px solid gray;
+        border-radius: 5px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: crimson;
+      }
+
+      button {
+        width: 100%;
+        height: 40px;
+        border: none;
+        background-color: crimson;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background-color: darkred;
+      }
+
+      h2 {
+        margin-top: 20px;
+        color: crimson;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="parent">
+      <h1>Love Calculator</h1>
+
+      <form id="form">
+        <label>Boy Name</label>
+        <input type="text" id="boy" />
+
+        <br /><br />
+
+        <label>Girl Name</label>
+        <input type="text" id="girl" />
+
+        <br /><br />
+
+        <button type="submit">Calculate</button>
+      </form>
+
+      <h2>Result:</h2>
+    </div>
+
+    <script>
+      const form = document.getElementById("form");
+
+      form.addEventListener("submit", (e) => {
+        // Page reload hone se rokta hai
+        e.preventDefault();
+
+        const boy = document.getElementById("boy").value.trim();
+        const girl = document.getElementById("girl").value.trim();
+
+        const l1 = boy.length;
+        const l2 = girl.length;
+
+        const result = Math.pow(l1 + l2, 3) % 101;
+
+        // ${result} template literal hai
+        document.querySelector("h2").innerText = `Result: ${result}% `;
+
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

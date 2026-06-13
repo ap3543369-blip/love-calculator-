@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Quote Generator</title>
+
+    <style>
+      body {
+        background-color: black;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      .first {
+        text-align: center;
+        width: 700px;
+        padding: 30px;
+        border: 2px solid orange;
+        border-radius: 10px;
+      }
+
+      h1 {
+        color: orange;
+        margin-bottom: 25px;
+        min-height: 80px;
+      }
+
+      button {
+        background-color: orange;
+        color: black;
+        border: none;
+        padding: 12px 20px;
+        font-size: 18px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="first">
+      <h1>honesty is best policy</h1>
+      <button>random quote generator</button>
+    </div>
+
+    <script>
+      const quotes = [
+        "Success is the sum of small efforts repeated daily.",
+        "Believe in yourself and all that you are.",
+        "Dream big and dare to fail.",
+        "Hard work beats talent when talent does not work hard.",
+        "Every day is a new opportunity to grow.",
+        "Your future is created by what you do today.",
+        "Do something today that your future self will thank you for.",
+        "Discipline is the bridge between goals and achievement.",
+        "Stay focused and never give up.",
+        "The best way to predict the future is to create it.",
+        "Small progress is still progress.",
+        "Learn from yesterday, live for today, hope for tomorrow.",
+        "Success starts with self-belief.",
+        "Great things never come from comfort zones.",
+        "Consistency is more important than perfection.",
+        "Turn your dreams into plans and your plans into reality.",
+        "Challenges make life interesting and growth meaningful.",
+        "Be stronger than your excuses.",
+        "Knowledge grows when it is shared.",
+        "Never stop learning because life never stops teaching.",
+      ];
+
+      const button = document.querySelector("button");
+      const quote = document.querySelector("h1");
+
+      button.addEventListener("click", () => {
+        const index = Math.floor(Math.random() * 20);
+        quote.innerText = quotes[index];
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Change</title>
+  </head>
+
+  <body>
+    <div id="parent">
+      <button id="red" style="background-color: red; color: white">Red</button>
+      <button id="blue" style="background-color: blue; color: white">
+        Blue
+      </button>
+      <button id="green" style="background-color: green; color: white">
+        Green
+      </button>
+      <button id="yellow" style="background-color: yellow">Yellow</button>
+    </div>
+
+    <script>
+      const parent = document.getElementById("parent");
+
+      parent.addEventListener("click", (e) => {
+        const child = e.target;
+        document.body.style.backgroundColor = child.id;
+      });
+    </script>
+  </body>
+</html>
